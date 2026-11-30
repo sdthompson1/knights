@@ -11,7 +11,7 @@
 <li><a href="https://www.knightsgame.org.uk/screenshots">Screenshots</a></li>
 <li><a href="https://www.knightsgame.org.uk/manual/index.html">Manual</a></li>
 <li><a href="https://www.knightsgame.org.uk/download">Download</a></li>
-<li><a href="https://www.knightsgame.org.uk/chat">Chat</a></li>
+<li><a href="https://www.knightsgame.org.uk/chat">Community</a></li>
 <li><a href="https://www.knightsgame.org.uk/blog">Blog</a></li>
 <li><a href="../lua.html">Lua Docs</a></li>
 <li><a href="https://www.knightsgame.org.uk/links">Links</a></li>
@@ -25,6 +25,7 @@
 <p>One feature of the system is that localization messages can include parameters (numbered from zero). For example, the message for <code>desc_escape_gems</code> is "Your mission is to escape via {0} with {1} out of {2} gems.". Here, <code>{0}</code>, <code>{1}</code> and <code>{2}</code> are parameters. Parameters will be substituted at runtime with various things like other localized strings, player names, or raw numbers. For example, in this case, <code>{0}</code> might map to the message "your entry point" (coming from the localization key <code>desc_exit_same</code>), and <code>{1}</code> and <code>{2}</code> might map to the numbers 3 and 4 respectively, to make the message "Your mission is to escape via your entry point with 3 out of 4 gems.". </p>
 <p>Another feature of the system is that messages can have separate variants for singular and plural forms. In English these two forms are called <code>one</code> and <code>other</code>, respectively (different rules might be defined for different languages, and some languages may have more than two forms). For example, the localization strings file defines both <code>retrieve_gem[one]</code>, which maps to "Retrieve {0} gem", and <code>retrieve_gem[other]</code>, which maps to "Retrieve {0} gems". </p>
 <p>Finally, some messages support lists of parameters using a special <code>...</code> syntax. Since this is a fairly rare special case, it is not described fully here, but see the message <code>is_winner</code> in <code>localization_english.txt</code> for an example. </p>
+<p>Localization strings (in the "localization_*.txt" files) can now include escape sequences: "\n" for a newline, and "\\" for a literal backslash. </p>
 <h2>Specifying localization messages in Lua</h2>
 <p>In Lua, there are many functions which take a localized message as a parameter: e.g. <a href="FlashMessage.html">kts.FlashMessage</a> and <a href="PrintLoc.html">kts.PrintLoc</a>. </p>
 <p>For the localized message itself, the Lua code may pass either of the following: </p>
@@ -50,7 +51,7 @@
 </ul>
 <h2>Providing new localized strings in mods</h2>
 <p>Individual Lua mods can also include <code>localization_LANGUAGE.txt</code> files in their root directory. The game will pick these up automatically. </p>
-<p>Note that if a mod defines a localization key that already exists (in the base game, or from an earlier mod), then the text for that key will be <i>overwritten</i>. This can sometimes be useful &ndash; it allows mods to update text from the base game (or other mods) if they want &ndash; but it also carries the risk of accidental name clashes. To mitigate this, it's recommended that mods should use their mod name as a prefix when creating new localization keys. For example, if your mod is called <code>skeletons</code>, then name your localization key <code>skeletons.book_of_bones</code>, rather than just <code>book_of_bones</code>. </p>
+<p>Note that if a mod defines a localization key that already exists (in the base game, or from an earlier mod), then the text for that key will be <i>overwritten</i>. This can sometimes be useful &ndash; it allows mods to update text from the base game (or other mods) if they want &ndash; but it also carries the risk of accidental name clashes. To mitigate this, it's recommended that mods should use their mod name as a prefix when creating new localization keys. For example, if your mod is called <code>skeletons</code>, then name your localization key something like <code>skeletons:book_of_bones</code>, rather than just <code>book_of_bones</code>. </p>
 <h2>See also</h2>
 <p><a href="https://github.com/sdthompson1/knights/blob/main/knights_data/client/localization_english.txt">knights_data/client/localization_english.txt</a>, where the localization keys (and corresponding English-language messages) are defined. </p>
 <p><a href="https://github.com/sdthompson1/knights/blob/main/LOCALIZATION.md">LOCALIZATION.md</a> also has some notes on localization, including how to do a translation to a new language, and some areas for future work. </p>

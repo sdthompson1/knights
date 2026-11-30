@@ -11,24 +11,39 @@
 <li><a href="https://www.knightsgame.org.uk/screenshots">Screenshots</a></li>
 <li><a href="https://www.knightsgame.org.uk/manual/index.html">Manual</a></li>
 <li><a href="https://www.knightsgame.org.uk/download">Download</a></li>
-<li><a href="https://www.knightsgame.org.uk/chat">Chat</a></li>
+<li><a href="https://www.knightsgame.org.uk/chat">Community</a></li>
 <li><a href="https://www.knightsgame.org.uk/blog">Blog</a></li>
 <li><a href="../lua.html">Lua Docs</a></li>
 <li><a href="https://www.knightsgame.org.uk/links">Links</a></li>
 </ul></div>
 <h1>Knights Lua overview</h1>
-<p>This page provides an introduction to working with the Knights Lua system. This will be useful to anyone wanting to create mods (modifications) for the game. (A basic knowledge of Lua programming is assumed.) </p>
-<p><i>It is planned to add Steam Workshop support for Lua mods soon. When that is ready, this page will be updated. For now, mods must be installed manually by copying files to the game's data directory.</i> </p>
+<p>This page provides an introduction to working with the Knights Lua system. This will be useful to anyone wanting to create mods for the game. </p>
+<p>This page covers: </p>
+<ul>
+<li>What Knights modules are, and how they can be installed </li>
+<li>Module basics: the init.lua file, how to register your module, and how to import dependencies </li>
+<li>The (optional) <a href="https://github.com/sdthompson1/knights-editor">Knights Mod Editor</a> tool </li>
+<li>The "kts" table </li>
+<li>A guide to creating a simple module, including: creating the folder, adding files, testing in the game </li>
+<li>How to upload mods to Steam Workshop </li>
+</ul>
+<p>(A basic knowledge of Lua programming is assumed.) </p>
 <h2>Modules</h2>
 <p>All Knights game data files are organised into "modules". A module is basically a collection of Lua scripts, graphics, sounds, map data, and other files, all stored together in a folder on disk. Modules can also import data or code from other modules. </p>
-<p>Knights itself provides a module called <code>base</code> which contains all the base data required to recreate the classic Amiga Knights game from 1994. Other, user-provided modules will typically import <code>base</code> and make changes to it, e.g. adding new menu options, changing the graphics or sounds, adding new monsters and items, or whatever else the module wants to do. Alternatively, some modules (such as "toolbox" by ImpassIve_rus) do not directly modify the base game, but instead provide tools for mod-makers to use. </p>
-<p>Modules are installed by copying the module's folder directly into the <a href="https://github.com/sdthompson1/knights/tree/main/knights_data/modules">knights_data/modules</a> folder of a Knights installation. Once installed, a module needs to be "activated" by editing <a href="https://github.com/sdthompson1/knights/blob/main/knights_data/modules/modules.txt">knights_data/modules/modules.txt</a> and adding the module's folder name. For example, if you copied <code>spiders_v3</code> to the <code>modules</code> directory, you would add <code>spiders_v3</code> to the <code>modules.txt</code> file. Note that modules are loaded in the order listed &ndash; this is important if there are dependencies between modules. </p>
+<p>Knights itself provides a module called <code>base</code> which contains all the base data required to recreate the classic Amiga Knights game from 1994. Other, user-provided modules will typically import <code>base</code> and make changes to it, e.g. add new menu options, change the graphics or sounds, add new monsters and items, or whatever else the module wants to do. Alternatively, some modules (such as "toolbox" by ImpassIve_rus) do not directly modify the base game, but instead provide tools for mod-makers to use. </p>
+<p>Modules can be uploaded to, or downloaded from, Steam Workshop: each module corresponds to one Workshop item. Modules can also be installed "locally" by copying the module's folder directly into the <a href="https://github.com/sdthompson1/knights/tree/main/knights_data/modules">knights_data/modules</a> folder of a Knights installation. </p>
 <p>Knights itself comes with two modules pre-installed: </p>
 <ul>
 <li><a href="https://github.com/sdthompson1/knights/tree/main/knights_data/modules/base">base</a>: As mentioned, this module contains all the data and code needed for the base game. Other modules can import this module and build upon it. </li>
 <li><a href="https://github.com/sdthompson1/knights/tree/main/knights_data/modules/tutorial">tutorial</a>: This module defines the Knights Tutorial. Studying this module might be helpful for understanding the kind of things that it is possible to do within a Knights Lua module. </li>
 </ul>
-<p>Additional modules have been provided by the community, e.g. there is a list on the old Knights Forum <a href="https://www.knightsgame.org.uk/forum/index.php?topic=227.0">here</a>. <i>Note: these old mods will need updating before they can work with the new Knights module system.</i> </p>
+<p>Once modules are installed, they must be enabled in the game by going to the "Mods" panel, available from the game's main menu. (If a mod is disabled, the game ignores it &ndash; as if it wasn't installed in the first place.) You can also change the load order of mods from this screen (the load order is important if mods have dependencies; a mod must load after the things that it depends on). </p>
+<p>Some further notes: </p>
+<ul>
+<li>Folder names within knights_data/modules are restricted: a module's folder name may contain only letters a-z or A-Z, digits 0-9, or hyphens, underscores or dots. Folder names containing any character not on this list will be ignored by the game. </li>
+<li>The "base" module doesn't appear on the "Mods" screen; it is always (implicitly) enabled, and always loaded first (before any other module). </li>
+<li>If you download mods from Steam Workshop, they will be stored in the "steamapps/workshop/content/4146180/" folder within your Steam installation. (Each Workshop item is stored under its own Workshop ID number.) Looking here might be interesting if you want to examine how other people's Knights mods work. </li>
+</ul>
 <h2>Module basics: init.lua, RegisterMod, GetRegisteredMod</h2>
 <p>All modules need to contain, at minimum, a file called <code>init.lua</code> (at the root of the module's folder). This file is expected to call <a href="RegisterMod.html">mod.RegisterMod</a> immediately when starting up, passing the module name and a version string, e.g.: </p>
 <p><code>mod.RegisterMod{ name = "my_module", version = "1.0" }</code> </p>
@@ -48,6 +63,10 @@
 <li><a href="GetModPrefix.html">mod.GetModPrefix</a> &ndash; get a disk path for the given registered mod &ndash; useful if you want to load data files (graphics, sounds, map segments) from another mod </li>
 <li><a href="GetAllMods.html">mod.GetAllMods</a> &ndash; get all registered mods and their versions </li>
 </ul>
+<h2>Knights Mod Editor</h2>
+<p>There is a separate <a href="https://github.com/sdthompson1/knights-editor">Knights Mod Editor</a> tool available. This provides a simple Lua code editor, together with a map editor (which allows you to edit dungeon maps using the mouse), and a Lua preview panel (which allows you to preview how things like images and animations will appear in the game). </p>
+<p>Using the mod editor is not required &ndash; it is perfectly possible to edit mods using other tools, such as VS Code &ndash; but the mod editor does have some unique capabilities (most notably, the dungeon map editor), which may be of interest to some users. </p>
+<p>The mod editor has its own README and is not covered any further here. </p>
 <h2>The "kts" table</h2>
 <p>Knights itself makes available a large API (i.e. a set of functions and other variables provided by the game) for Lua modules to use. Almost all of these are defined within a special table named <code>kts</code>. This table is always available (it is defined as part of the Knights Lua environment itself) and you don't have to do anything special to import it. </p>
 <p>For example, Lua code is free to call <code>kts</code> functions such as <a href="Tile.html">kts.Tile</a>, <a href="AddMonsters.html">kts.AddMonsters</a>, <a href="PlaySound.html">kts.PlaySound</a>, or many others, whenever it makes sense to do so. </p>
@@ -55,13 +74,15 @@
 <p>Please note that most <code>kts</code> functions have restrictions on when they can be called. For example, calling <a href="AddMissile.html">kts.AddMissile</a> outside of active gameplay (e.g. calling it directly from your <code>init.lua</code> code) does not make sense, and will result in an error message. Similarly, attempting to create new graphics, tiles etc. (by calling functions such as <a href="Graphic.html">kts.Graphic</a> or <a href="Tile.html">kts.Tile</a>) during gameplay does not work &ndash; all such objects must be created during initialization, before the quest selection screen is entered. Unfortunately, there is not currently any documentation explaining when it is or is not legal to call any given <code>kts</code> function &ndash; but in most cases, it should be possible to figure this out by common sense. </p>
 <h2>Example of a Lua module</h2>
 <p>We will now give a small example of a Lua module, to help explain in more detail how modules can be created. </p>
-<p>For this example, we will use a simplified version of the "Spiders" module by Worst. The original "Spiders" module can still be found in the old <a href="https://www.knightsgame.org.uk/forum/index.php?topic=221.0">Knights forum</a>. The version found there includes many more features than the one we are about to describe, including multiple spider types, spiders hiding in barrels, and so on, so if you actually want to play with the Spiders mod, then check out that forum thread. </p>
+<p>For this example, we will use a simplified version of the "Spiders" module by Worst. The <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3845698526">full "Spiders" mod</a>, available from the <a href="https://steamcommunity.com/app/4146180/workshop">Steam Workshop for Knights</a>, contains several features that we won't show here, including multiple spider types, spiders hiding in barrels, and so on (check it out!). For our version, we'll just include one spider type, and we won't have spiders in barrels. </p>
 <p>With that out of the way, here is how to create the code and data for the simplified "Spiders" module. </p>
 <p>First of all, we need to create a folder named <code>spiders</code> in the <code>knights_data/modules</code> folder. </p>
-<p>Next, we create a sub-folder named <code>gfx</code> containing the art assets for the spider mod. This consists of files <code>spid1e.bmp</code>, <code>spid2n.bmp</code>, etc. which contain the various animation frames for the spiders, together with <code>gfx/dead_spider.bmp</code> for the dead spider image. (If you are following along yourself, you can get these files from the original spiders zip file in the above forum thread.) </p>
+<p>Next, we create a sub-folder named <code>gfx</code> containing the art assets for the spider mod. This consists of files <code>spid1e.bmp</code>, <code>spid2n.bmp</code>, etc. which contain the various animation frames for the spiders, together with <code>gfx/dead_spider.bmp</code> for the dead spider image. (If you are following along yourself, you can get a copy these files from the original Spiders mod from Steam Workshop, or download <a href="spider_graphics.zip">this zip file</a>.) </p>
 <p>(As a side note, all graphics loaded into Knights must currently be provided in the BMP format. Unfortunately the Knights codebase is quite old by now, and has not yet been updated to be able to handle more modern image formats such as PNG.) </p>
 <p>Next, we create the Lua code. In this case, we will split the code between two files, <code>spiders.lua</code> and <code>menus.lua</code>. First of all, we create <code>spiders/init.lua</code> which just loads our two Lua files in sequence: </p>
-<pre>mod.RegisterMod{name = "spiders", version = "0.1"}
+<pre>-- Note: I've set the name to "spiders_basic" to avoid any conflicts with
+-- the real "spiders" module by Worst.
+mod.RegisterMod{name = "spiders_basic", version = "0.1"}
 
 dofile("spiders.lua")
 dofile("menus.lua")
@@ -160,7 +181,7 @@ end
 <li>Defines the <a href="Anim.html">Anim</a> and <a href="Tile.html">Tile</a> for the spider animation and dead spider tile respectively. </li>
 <li>Defines an <a href="ItemType.html">ItemType</a> for the spider's weapon (spiders do not really carry an item, but the way the game works is that a "dummy" item needs to be defined, to represent the monster's melee attack). </li>
 <li>Defines a <a href="MonsterType.html">MonsterType</a> to represent the spider. </li>
-<li>Defines a function <code>add_spiders</code> which will be called by <code>menus.lua</code>. (Note: This function could potentially also be used by other modules that want to build on top of the Spiders module, if desired. Those other modules could do something like <code>local S = require("spiders")</code>, then they could call <code>S.add_spiders</code> as needed.) </li>
+<li>Defines a function <code>add_spiders</code> which will be called by <code>menus.lua</code>. (Note: This function could potentially also be used by other modules that want to build on top of the Spiders module, if desired. Those other modules could do something like <code>local S = require("spiders_basic")</code>, where "spiders_basic" is the name that was passed to <code>mod.RegisterMod</code>; then they could call <code>S.add_spiders</code> as needed.) </li>
 </ul>
 <p>We can now write the code to add a "Spiders" item to the quest selection menu. The following code goes in <code>spiders/menus.lua</code>: </p>
 <pre>-- Continuation of the simplified "spiders" example based on the original
@@ -199,7 +220,7 @@ end
 
 spiders_menu_item = {
     id = "spiders",
-    text_key = "spiders.spiders",
+    text_key = "spiders_basic:spiders",
     choice_min = 0,
     choice_max = 5,
     features = function(S)
@@ -221,23 +242,25 @@ add_menu_item_after(spiders_menu_item, "bats")
 <li>Defines a table representing a new menu item "Spiders" that can be set to a value between 0 and 5 inclusive. (See <a href="MENU.html">kts.MENU</a> for details on how the menu works.) </li>
 <li>Adds the new item to the menu. </li>
 </ul>
-<p>Note that the "Spiders" menu item uses <code>text_key = "spiders.spiders"</code>. This is an example of a localization key (see <a href="localization.html">Localization</a>). To set the corresponding localized string, we must add a file called <code>spiders/localization_english.txt</code> with the following contents: </p>
-<p><code>spiders.spiders Spiders</code> </p>
+<p>Note that the "Spiders" menu item uses <code>text_key = "spiders_basic:spiders"</code>. This is an example of a localization key (see <a href="localization.html">Localization</a>). To set the corresponding localized string, we must add a file called <code>spiders/localization_english.txt</code> with the following contents: </p>
+<p><code>spiders_basic:spiders Spiders</code> </p>
 <p>This sets the name of the menu item in English to "Spiders". (You can also add localization files for other languages, if you wish.) </p>
-<p>Notice that for the localization key, I used the mod name (<code>spiders</code>), followed by a dot, and then the actual key name (again <code>spiders</code> in this example). Following this convention helps to avoid naming conflicts with other modules (localization keys all go into a shared namespace, unfortunately). </p>
+<p>Notice that for the localization key, I used the mod name (<code>spiders_basic</code>), followed by a colon, and then the actual key name (<code>spiders</code> in this example). Following this convention helps to avoid naming conflicts with other modules (localization keys all go into a shared namespace). </p>
 <p>The mod is now complete! </p>
-<p>The final step is to edit <a href="https://github.com/sdthompson1/knights/blob/main/knights_data/modules/modules.txt">knights_data/modules/modules.txt</a> to add the line </p>
-<p><code>spiders</code> </p>
-<p>at the end of the file. (Note that <code>spiders</code> must be added after <code>base</code>, otherwise it will not work &ndash; the line <code>require("base")</code> would fail.) </p>
-<p>You should then be able to boot up the game and observe the new "Spiders" option in the menu. </p>
+<p>The final step is to test the mod in the game. If you boot up Knights and go to the "Mods" menu, you should see an entry "spiders (local)" in the list ("local" means that the mod is installed directly in knights_data/modules, as opposed to being downloaded from Steam Workshop). Simply check the box to enable this module. You should then be able to start a new Knights game, and see the "Spiders" option in the quest selection menu. Set it to maximum and observe the spiders running around the dungeon! </p>
 <p>If you want to see more examples of Knights Lua mods, then you can: </p>
 <ul>
-<li>Check out the "real" Spiders mod (from the Knights forum) &ndash; not only is it better than the above version, but it also demonstrates more Knights modding features than we had time for here. </li>
-<li>Check out the other examples of mods from the Knights forum &ndash; such as telewand, rat rider, living armors, and toolbox. </li>
+<li>Check out the "real" Spiders mod (from Steam Workshop) &ndash; not only is it better than the above version, but it also demonstrates more Knights modding features than we had time for here. </li>
+<li>Subscribe to other mods from Steam Workshop, and peek at their code to see how they work. (Steam downloads Knights Workshop items to "steamapps/workshop/content/4146180/" in your Steam install directory.) </li>
 <li>Look at the <code>tutorial</code> module from the game, which shows a few more examples of things you can do. </li>
 <li>Read the <code>base</code> module code, to understand how the base game works. </li>
 </ul>
 <p>And of course, you can check out the <a href="../lua.html">Knights Lua reference documentation</a> for more helpful information. </p>
+<h2>Uploading a mod to Steam Workshop</h2>
+<p>Currently, the only way to upload mods to Workshop is from within the game itself. </p>
+<p>First, make sure your mod exists in "knights_data/modules" and that you have tested it in-game as required. </p>
+<p>Second, create a preview image (Workshop requires this). The image file should be named "preview.png", "preview.jpg", "preview.jpeg" or "preview.gif" and be placed in the mod's root folder. (The file must be 1 MB or less in size.) </p>
+<p>Then, in the game, simply go to "Mods", then "Upload Mod", and follow the instructions. This will create a new Workshop item, set to private visibility initially. Within Steam Workshop itself, you can edit the mod's title, description and other properties to your liking, and then, when ready, set the visibility to public. </p>
 <div class="footer3"></div>
 </div></body>
 </html>

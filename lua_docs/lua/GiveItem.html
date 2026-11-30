@@ -11,27 +11,37 @@
 <li><a href="https://www.knightsgame.org.uk/screenshots">Screenshots</a></li>
 <li><a href="https://www.knightsgame.org.uk/manual/index.html">Manual</a></li>
 <li><a href="https://www.knightsgame.org.uk/download">Download</a></li>
-<li><a href="https://www.knightsgame.org.uk/chat">Chat</a></li>
+<li><a href="https://www.knightsgame.org.uk/chat">Community</a></li>
 <li><a href="https://www.knightsgame.org.uk/blog">Blog</a></li>
 <li><a href="../lua.html">Lua Docs</a></li>
 <li><a href="https://www.knightsgame.org.uk/links">Links</a></li>
 </ul></div>
 <h1>kts.GiveItem</h1>
 <h2>Name</h2>
-<p>kts.GiveItem &ndash; give one or more backpack items to a knight </p>
+<p>kts.GiveItem &ndash; give one or more items to a knight </p>
 <h2>Synopsis</h2>
 <p><code>kts.GiveItem(knight, itemtype)</code> </p>
 <p><code>kts.GiveItem(knight, itemtype, number)</code> </p>
 <h2>Description</h2>
-<p>The first parameter (<code>knight</code>) must be a Creature representing a knight, and the second parameter (<code>itemtype</code>) must be an ItemType representing a "backpack" item (e.g. daggers or gems). The third parameter (<code>number</code>) is optional; if present it must be a non-negative integer, but if absent it defaults to 1. </p>
-<p>The effect of the function is that <code>number</code> copies of the given <code>itemtype</code> are added to the knight's backpack. </p>
+<p>The first parameter (<code>knight</code>) must be a Creature representing a knight, and the second parameter (<code>itemtype</code>) must be an ItemType. The third parameter (<code>number</code>) is optional; if present it must be a non-negative integer, but if absent it defaults to 1. </p>
+<p>The effect of the function is as follows: </p>
+<ul>
+<li>If <code>itemtype</code> is a backpack item, then <code>number</code> copies of that item type are added to the knight's backpack. </li>
+<li>If <code>itemtype</code> is a held-in-hand item (like a hammer or staff), then a new copy of that item is created, and given to the knight as their current held item. <ul>
+<li>Note: This will only work if the knight is currently carrying the default item (<code>kts.DEFAULT_ITEM</code>, usually the sword). If they are carrying something else then <code>kts.GiveItem</code> will have no effect; the knight must drop the other item first. </li>
+<li>Also: for held-in-hand items, <code>number</code> must be equal to 1 (or omitted) &ndash; knights can't carry more than one item in hand at a time. </li>
+</ul>
+</ul>
 <h2>Return Value</h2>
 <p>No value is returned. </p>
 <h2>Errors</h2>
 <p>Errors may result if the input parameters are invalid. </p>
 <h2>Examples</h2>
 <p>This function is used in the Knights Tutorial to create a custom "stuff bag" item. When the bag is picked up, <code>kts.GiveItem</code> is called three times to give various items to the knight. See <a href="https://github.com/sdthompson1/knights/blob/fa85e9fbc8ee287f87c1e99680c56223520b6f18/knights_data/server/tutorial/init.lua#L40">tutorial/init.lua</a>. </p>
+<p>The function is also used as part of the Staff Pile tile, to give a staff when the player selects "Take Staff". See <a href="https://github.com/sdthompson1/knights/blob/main/knights_data/modules/base/tiles.lua">tiles.lua</a>. </p>
 <h2>See Also</h2>
+<p><a href="DropHeld.html">kts.DropHeld</a> </p>
+<p><a href="GetItemInHand.html">kts.GetItemInHand</a> </p>
 <p><a href="ItemType.html">kts.ItemType</a> </p>
 <div class="footer3"></div>
 </div></body>

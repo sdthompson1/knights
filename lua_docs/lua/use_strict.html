@@ -11,7 +11,7 @@
 <li><a href="https://www.knightsgame.org.uk/screenshots">Screenshots</a></li>
 <li><a href="https://www.knightsgame.org.uk/manual/index.html">Manual</a></li>
 <li><a href="https://www.knightsgame.org.uk/download">Download</a></li>
-<li><a href="https://www.knightsgame.org.uk/chat">Chat</a></li>
+<li><a href="https://www.knightsgame.org.uk/chat">Community</a></li>
 <li><a href="https://www.knightsgame.org.uk/blog">Blog</a></li>
 <li><a href="../lua.html">Lua Docs</a></li>
 <li><a href="https://www.knightsgame.org.uk/links">Links</a></li>
@@ -25,7 +25,7 @@
 use_strict()
 </pre>
 <h2>Description</h2>
-<p><code>use_strict()</code> enables a mode where all usage of Lua global variables is strictly checked. If a global variable is used before it is first assigned to, then an error message will result. </p>
+<p><code>use_strict()</code> enables a mode where all usage of Lua global variables is strictly checked. If a global variable is used before it is first assigned to, or if the first assignment to a global variable occurs anywhere other than the main chunk's top level, then an error message will result. </p>
 <p>The intention of this is to catch mistakes where a global variable name is misspelled. For example, if I write to a global variable named <code>floor_tile</code>, but then later refer to it as <code>floot_tile</code> (a typo), then in standard Lua, this would not result in an error message; instead, a value <code>nil</code> would be used for <code>floot_tile</code>. This might cause an error, or it might just create a subtle bug that takes a long time to debug, depending on what the code is actually doing with that variable. By enabling <code>use_strict()</code>, the typo can be found much sooner. </p>
 <h2>Return Value</h2>
 <p>None. </p>
@@ -35,6 +35,18 @@ use_strict()
 <p>If you do actually want to use a global variable with a default value of <code>nil</code>, then you will need to explicitly assign to that variable first, before using it. This can be achieved easily enough, by writing something like <code>my_variable = nil</code> near the top of your code. Then, uses of <code>my_variable</code> will not be classed as errors, because <code>my_variable</code> has previously been assigned to (even though the assigned value was only <code>nil</code>). The <code>base</code> module uses this technique with a variable called <code>Dsetup</code>: see <a href="https://github.com/sdthompson1/knights/blob/b53be383b2c1af7591a2d5e4768fbfd444ce0ce3/knights_data/modules/base/dungeon_setup.lua#L34">dungeon_setup.lua</a>. </p>
 <h2>Examples</h2>
 <p>The <code>base</code> module uses <code>use_strict()</code> in its <a href="https://github.com/sdthompson1/knights/blob/b53be383b2c1af7591a2d5e4768fbfd444ce0ce3/knights_data/modules/base/init.lua#L22">init.lua</a>. </p>
+<p>Here are some code examples that might make the <code>use_strict</code> errors clearer: </p>
+<pre>use_strict()
+
+g1 = "hello"        -- Valid, creates new global variable
+kts.DebugPrint(g1)  -- Valid, uses global variable declared above
+kts.DebugPrint(g2)  -- Error, "g2" hasn't been declared yet
+
+if something() then
+    g3 = "goodbye"  -- Error, new global "g3" can only be declared at top level,
+                    -- not within an "if"
+end
+</pre>
 <h2>See Also</h2>
 <p><a href="RegisterMod.html">mod.RegisterMod</a> </p>
 <div class="footer3"></div>

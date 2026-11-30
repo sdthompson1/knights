@@ -11,7 +11,7 @@
 <li><a href="https://www.knightsgame.org.uk/screenshots">Screenshots</a></li>
 <li><a href="https://www.knightsgame.org.uk/manual/index.html">Manual</a></li>
 <li><a href="https://www.knightsgame.org.uk/download">Download</a></li>
-<li><a href="https://www.knightsgame.org.uk/chat">Chat</a></li>
+<li><a href="https://www.knightsgame.org.uk/chat">Community</a></li>
 <li><a href="https://www.knightsgame.org.uk/blog">Blog</a></li>
 <li><a href="../lua.html">Lua Docs</a></li>
 <li><a href="https://www.knightsgame.org.uk/links">Links</a></li>
@@ -30,7 +30,7 @@
 <p>To create a Graphic, <code>kts.Graphic</code> is called. The first parameter is always the filename. This is specified relative to the directory of the currently executing Lua script. </p>
 <p>If the <code>r</code>, <code>g</code> and <code>b</code> parameters are included (and set to values between 0 and 255), then the corresponding RGB colour is interpreted as a "transparency key" i.e. pixels of that exact colour will be considered transparent. (This is needed because the BMP format does not support transparency!) </p>
 <p>If <code>x</code> and <code>y</code> are included then the "handle" position for the graphic is set to that location (relative to the top-left of the image). </p>
-<p>If <code>size_num</code> and <code>size_denom</code> are included then the image will be scaled by the ratio <code>size_num / size_denom</code> before being displayed. (This is an experimental feature, and as far as I know, nothing is using it currently.) </p>
+<p>If <code>size_num</code> and <code>size_denom</code> are included then the image will be scaled by the ratio <code>size_num / size_denom</code> before being displayed. (This is an experimental feature, but it is being used by the "Spiders" mod to rescale the spider graphics.) </p>
 <p>Once a Graphic is created, it can be used for things like creating <a href="ItemType.html">ItemTypes</a> or <a href="Tile.html">Tiles</a>, or several different Graphics can be assembled into an <a href="Anim.html">Anim</a> or <a href="Overlay.html">Overlay</a>. </p>
 <h2>Return Value</h2>
 <p>The return value is the newly created Graphic (a Lua userdata object). </p>
