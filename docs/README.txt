@@ -1,4 +1,4 @@
-Knights Release 029
+Knights Release 030
 -------------------
 
 KNIGHTS is a remake of a classic Amiga game for two players, in which

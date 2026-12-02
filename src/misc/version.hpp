@@ -24,8 +24,8 @@
 #ifndef VERSION_HPP
 #define VERSION_HPP
 
-#define KNIGHTS_VERSION "029"
-#define KNIGHTS_VERSION_NUM 29
+#define KNIGHTS_VERSION "030"
+#define KNIGHTS_VERSION_NUM 30
 #define COMPATIBLE_VERSION_NUM 28   // Lowest client version that can connect to this server
 
 #ifdef WIN32
